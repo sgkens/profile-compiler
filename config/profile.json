@@ -1,0 +1,13 @@
+{
+  "name": "Garvey k. Snow",
+  "asciiHeaderFile": "ascii-header.txt",
+  "tagline": "PowerShell · .NET · JavaScript · automation",
+  "featuredTitle": "Featured",
+  "projectsTitle": "Projects",
+  "repositoriesFile": "repositories.json",
+  "iconsFile": "icons.json",
+  "heatmap": {
+    "enabled": false,
+    "url": "https://staticcanvas.me/flamedx/terminal-bar-heatmap-animated.svg"
+  }
+}

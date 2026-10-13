@@ -1,0 +1,39 @@
+{
+    "baseUrl": "https://r2os.staticcanvas.me/sgkens-profile/",
+    "icons": {
+        "gitlab": { "file": "gitlab.svg", "title": "GitLab" },
+        "github": { "file": "github.svg", "title": "GitHub" },
+        "powershell": { "file": "powershell.svg", "title": "PowerShell" },
+        "javascript": { "file": "javascript.svg", "title": "JavaScript" },
+        "typescript": { "file": "typescript.svg", "title": "TypeScript" },
+        "sql": { "file": "sql.svg", "title": "SQL" },
+        "dotnet": { "file": "dotnet.svg", "title": ".NET" },
+        "mirror": { "file": "mirror.svg", "title": "Mirror" },
+
+        "status-released": { "file": "released.svg", "title": "Released" },
+        "status-beta": { "file": "beta.svg", "title": "Beta" },
+        "status-development": { "file": "dev.svg", "title": "In development" },
+        "status-backlog": { "file": "backlog.svg", "title": "Backlog" },
+
+        "pipeline-success": { "file": "pipeline-success.svg", "title": "Passing" },
+        "pipeline-failed": { "file": "pipeline-failed.svg", "title": "Failed" },
+        "pipeline-failure": { "file": "pipeline-failed.svg", "title": "Failed" },
+        "pipeline-running": { "file": "pipeline-running.svg", "title": "Running" },
+        "pipeline-pending": { "file": "pipeline-pending.svg", "title": "Pending" },
+        "pipeline-created": { "file": "pipeline-pending.svg", "title": "Pending" },
+        "pipeline-scheduled": { "file": "pipeline-pending.svg", "title": "Pending" },
+        "pipeline-preparing": { "file": "pipeline-pending.svg", "title": "Pending" },
+        "pipeline-waiting_for_resource": { "file": "pipeline-pending.svg", "title": "Pending" },
+        "pipeline-canceled": { "file": "pipeline-canceled.svg", "title": "Canceled" },
+        "pipeline-cancelled": { "file": "pipeline-canceled.svg", "title": "Canceled" },
+        "pipeline-skipped": { "file": "pipeline-skipped.svg", "title": "Skipped" },
+        "pipeline-neutral": { "file": "pipeline-skipped.svg", "title": "Skipped" },
+        "pipeline-manual": { "file": "pipeline-manual.svg", "title": "Manual" },
+        "pipeline-action_required": { "file": "pipeline-manual.svg", "title": "Manual" },
+        "pipeline-timed_out": { "file": "pipeline-timed-out.svg", "title": "Timed out" },
+        "pipeline-unknown": { "file": "pipeline-unknown.svg", "title": "Unknown" },
+        "pipeline-stale": { "file": "pipeline-unknown.svg", "title": "Unknown" },
+
+        "release": { "file": "release-tag.svg", "title": "Release" }
+    }
+}
