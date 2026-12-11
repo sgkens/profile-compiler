@@ -440,10 +440,10 @@ Parameters accepted by `Invoke-ProfileCompiler.ps1` and `Invoke-ProfileCompiler`
 
 The compiler prints plain-text progress lines such as `[ 35%] Fetching language breakdown from gitlab/sgkens/rivet`. The percentage is based on completed work units. Configuration, each enabled project, each target render, and optional banner generation count as one unit each. Requests for the current project share its progress percentage.
 
-The repository's actual `.gitlab-ci.yml`:
+The root `.gitlab-ci.yml` includes `ci/.gitlab-ci.yml`, which defines the build job.
 
 ```yaml
-# .gitlab-ci.yml
+# ci/.gitlab-ci.yml
 stages: [build]
 
 generate-profile:
