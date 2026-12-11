@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # GitHub Actions changes HOME, while the Automator image's modules live under /root.
+  PSModulePath: /root/.local/share/powershell/Modules
+
 jobs:
   pester:
     name: Tests
