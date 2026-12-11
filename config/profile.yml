@@ -1,0 +1,22 @@
+# Root compiler settings. repositories.yml and icons.yml are found next to this file;
+# set repositoriesFile / iconsFile only to point somewhere else.
+name: Garvey k. Snow
+asciiHeaderFile: "" # Use a text heading.
+tagline: Automation Enthusisit, System Engineer, Web Developer, love programming graphic design, further expression my ideas with AI which has been an interesting journey.
+featuredTitle: Notetable Projects
+projectsTitle: Projects
+
+# Projects section grouping. `personal` namespaces merge into one group shown first;
+# `order` lists the remaining groups (or `personal`, to move it). Unlisted groups follow A-Z.
+groups:
+    personal: [sgkens]
+    personalTitle: Personal
+    order: [staticcanvas, powershell-drift]
+
+heatmap:
+    enabled: false
+    url: https://silvercottage.dev/sgkens-profile/terminal-bar-heatmap-animated.svg
+
+# Externally hosted banners can be configured in config/banners.yml (or inline under `banners`).
+footer:
+    enabled: true

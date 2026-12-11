@@ -1,1 +1,5 @@
 dist/
+/devtracker.md
+automator-devops/
+build.env
+coverage.xml

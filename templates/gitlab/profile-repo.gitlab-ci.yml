@@ -1,0 +1,66 @@
+# Profile repository pipeline template for profile-compiler.
+#
+# Copy this file to the root of your GitLab profile repository (the project named
+# `<username>/<username>`) as `.gitlab-ci.yml`, and keep your compiler configuration
+# (profile.yml, repositories.yml, icons.yml, ascii-header.txt) under `config/`.
+# JSON (.json) configuration files are also accepted.
+#
+# Required CI/CD variables (Settings > CI/CD > Variables, masked):
+#   PROFILE_PUSH_TOKEN  Project access token with `write_repository` scope. Its role must be
+#                       allowed to push to the default branch (Maintainer if it is protected).
+# Optional CI/CD variables:
+#   GITLAB_TOKEN        read_api token: private repositories and higher API rate limits.
+#   GITHUB_TOKEN        GitHub token: higher api.github.com rate limits.
+#
+# Run it on a schedule (Build > Pipeline schedules) to pick up new commits, releases and
+# pipeline statuses, or manually via Build > Pipelines > Run pipeline.
+
+variables:
+  PROFILE_COMPILER_REPO: "https://gitlab.com/sgkens/profile-compiler.git"
+  PROFILE_COMPILER_REF: "main"              # branch or tag; pin a tag for reproducible output
+  PROFILE_CONFIG: "config/profile.yml"      # relative to this repository's root
+  POWERSHELL_YAML_VERSION: "0.4.12"         # powershell-yaml module, required for .yml config
+  PROFILE_TARGET: "GitLab"                  # GitLab or GitHub
+  PROFILE_README: "README.md"
+  PROFILE_COMMIT_NAME: "profile-compiler"
+  PROFILE_COMMIT_EMAIL: "profile-compiler@noreply.gitlab.com"
+
+stages: [build]
+
+compile-profile:
+  stage: build
+  image: mcr.microsoft.com/powershell:7.5-debian-12
+  resource_group: profile-readme
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|web|api|trigger|pipeline)$/
+    # Config edits regenerate immediately. The bot commit only touches README.md and is
+    # pushed with ci.skip, so it never re-triggers this job.
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes: [config/**/*, .gitlab-ci.yml]
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates > /dev/null
+    - |
+      if [ -z "${PROFILE_PUSH_TOKEN:-}" ]; then
+        echo "PROFILE_PUSH_TOKEN is not set; add a project access token with write_repository scope." >&2
+        exit 1
+      fi
+    - pwsh -NoProfile -Command "Set-PSRepository PSGallery -InstallationPolicy Trusted; Install-Module powershell-yaml -RequiredVersion $POWERSHELL_YAML_VERSION -Scope CurrentUser"
+    - git clone --quiet --depth 1 --branch "$PROFILE_COMPILER_REF" "$PROFILE_COMPILER_REPO" /tmp/profile-compiler
+  script:
+    - pwsh -NoProfile -File /tmp/profile-compiler/Invoke-ProfileCompiler.ps1 -Configuration "$CI_PROJECT_DIR/$PROFILE_CONFIG" -Target "$PROFILE_TARGET" -OutputDirectory /tmp/profile-dist
+    - cp "/tmp/profile-dist/$(echo "$PROFILE_TARGET" | tr '[:upper:]' '[:lower:]')/README.md" "$CI_PROJECT_DIR/$PROFILE_README"
+    - |
+      if [ -z "$(git status --porcelain -- "$PROFILE_README")" ]; then
+        echo "$PROFILE_README unchanged; nothing to commit."
+        exit 0
+      fi
+      git config user.name "$PROFILE_COMMIT_NAME"
+      git config user.email "$PROFILE_COMMIT_EMAIL"
+      git add -- "$PROFILE_README"
+      git commit --quiet -m "docs(profile): regenerate $PROFILE_README [skip ci]"
+      git push -o ci.skip "https://oauth2:${PROFILE_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_BRANCH}"
+  artifacts:
+    paths: ["$PROFILE_README"]
+    expire_in: 7 days

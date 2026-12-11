@@ -1,0 +1,18 @@
+# Hosted asset baseUrl (used for banner.svg when asciiHeaderFile is set) and external banner definitions (e.g. flamedx SVGs).
+baseUrl: https://bucket.s3.silvercottage.dev/sgkens-profile/
+
+# Multiple banners can be placed around the profile or individual sections.
+# Supported placements:
+#   before:header | after:header | before:profile | after:profile
+#   before:featured | after:featured | before:projects | after:projects
+#   before:released | after:released | before:activity | after:activity
+#   before:footer | after:footer | before:group:<key> | after:group:<key>
+#
+# Example:
+# banners:
+#   - url: https://example.com/flamedx-stats.svg
+#     alt: Repository stats
+#     link: https://github.com/sgkens
+#     placement: before:profile
+#     targets: [github, gitlab]
+banners: []

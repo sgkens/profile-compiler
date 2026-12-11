@@ -1,0 +1,176 @@
+# Curated project registry; see README.md "config/repositories" for every property.
+projects:
+    - name: lume
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: true
+      sources:
+          - provider: github
+            repository: staticcanvas/lume
+            primary: true
+
+    - name: typeflow
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: true
+      sources:
+          - provider: github
+            repository: staticcanvas/typeflow
+            primary: true
+
+    - name: logcad
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: true
+      sources:
+          - provider: github
+            repository: staticcanvas/logcad
+            primary: true
+
+    - name: snailtrail
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: false
+      sources:
+          - provider: github
+            repository: staticcanvas/snailtrail
+            primary: true
+
+    - name: sentinel
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: false
+      sources:
+          - provider: github
+            repository: staticcanvas/sentinel
+            primary: true
+
+    - name: foxinsearch
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: false
+      sources:
+          - provider: github
+            repository: staticcanvas/foxinsearch
+            primary: true
+
+    - name: hawk
+      namespace: staticcanvas
+      status: released
+      category: javascript-library
+      featured: false
+      sources:
+          - provider: github
+            repository: staticcanvas/hawk
+            primary: true
+
+    - name: phellams-automator
+      namespace: sgkens
+      status: released
+      category: multi-purpose-image
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/phellams-automator
+            primary: true
+
+    - name: automator-devops
+      namespace: sgkens
+      status: development
+      category: build-script
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/automator-devops
+            primary: true
+
+    - name: gx
+      namespace: sgkens
+      status: development
+      category: git-wrapper
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/gx
+            primary: true
+
+    - name: rivet
+      namespace: sgkens
+      status: development
+      category: automation-tool
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/rivet
+            primary: true
+
+    - name: bugkb
+      namespace: sgkens
+      status: development
+      category: agent-tool
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/bugkb
+            primary: true
+
+    - name: hydrozoa
+      namespace: sgkens
+      status: development
+      category: git-mirroring
+      featured: false
+      sources:
+          - provider: github
+            repository: sgkens/hydrozoa
+            primary: true
+
+    - name: arclight
+      namespace: powershell-drift
+      status: development
+      featured: false
+      sources:
+          - provider: github
+            repository: powershell-drift/arclight
+            primary: true
+
+    - name: drift
+      namespace: powershell-drift
+      status: development
+      featured: false
+      sources:
+          - provider: github
+            repository: powershell-drift/drift
+            primary: true
+
+    - name: driftpress
+      namespace: powershell-drift
+      status: development
+      featured: false
+      sources:
+          - provider: github
+            repository: powershell-drift/driftpress
+            primary: true
+
+    - name: foundry
+      namespace: powershell-drift
+      status: development
+      featured: false
+      sources:
+          - provider: github
+            repository: powershell-drift/foundry
+            primary: true
+
+    - name: s3in1
+      namespace: powershell-drift
+      status: development
+      featured: false
+      sources:
+          - provider: github
+            repository: powershell-drift/s3in1
+            primary: true

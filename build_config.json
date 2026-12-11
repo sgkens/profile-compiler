@@ -1,0 +1,28 @@
+{
+    "PSModule": {
+        "modulename": "profile-compiler",
+        "releasetype": "public",
+        "gituser": "sgkens",
+        "gitgroup": "sgkens",
+        "license": "MIT",
+        "phwriter": false,
+        "pester_test_files": [
+            ".\\*.psm1"
+        ],
+        "modulefiles": [
+            "profile-compiler.psm1",
+            "profile-compiler.psd1",
+            "Invoke-ProfileCompiler.ps1",
+            "README.md"
+        ],
+        "modulefolders": [
+            "classification",
+            "config"
+        ],
+        "moduleexclude": [
+            "automator-devops",
+            "dist",
+            "tests"
+        ]
+    }
+}
