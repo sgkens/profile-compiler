@@ -1,6 +1,6 @@
 @{
     RootModule         = 'profile-compiler.psm1'
-    ModuleVersion      = '1.0.0'
+    ModuleVersion      = '0.1.0'
     GUID               = '8f3c2b1a-7d4e-4c9b-9a1e-5f6d8c2b4a01'
     Author             = 'Garvey k. Snow'
     CompanyName        = 'Phellams'
