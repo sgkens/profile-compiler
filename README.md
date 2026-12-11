@@ -5,7 +5,9 @@
 [![GitHub Release](https://img.shields.io/github/v/release/sgkens/profile-compiler?style=for-the-badge&logo=github&label=release)](https://github.com/sgkens/profile-compiler/releases)
 [![PowerShell Gallery](https://img.shields.io/powershellgallery/v/profile-compiler?style=for-the-badge&logo=powershell&label=powershell%20gallery&logoColor=rgba(75%2C0%2C130%2C1)&labelColor=rgba(138%2C43%2C226%2C1)&color=rgba(106%2C90%2C205%2C1))](https://www.powershellgallery.com/packages/profile-compiler)
 [![Chocolatey](https://img.shields.io/chocolatey/v/profile-compiler?style=for-the-badge&logo=chocolatey&label=chocolatey&logoColor=rgba(75%2C0%2C130%2C1)&labelColor=rgba(138%2C43%2C226%2C1)&color=rgba(106%2C90%2C205%2C1))](https://community.chocolatey.org/packages/profile-compiler)
-[![License](https://img.shields.io/github/license/sgkens/profile-compiler?style=for-the-badge)](https://github.com/sgkens/profile-compiler/blob/main/LICENSE)
+[![PowerShell 7.3+](https://img.shields.io/badge/PowerShell-7.3%2B-5391FE?style=for-the-badge)](#prerequisites)
+[![GitLab CI](https://img.shields.io/badge/CI-GitLab-FC6D26?style=for-the-badge&logo=gitlab)](https://gitlab.com/sgkens/profile-compiler/-/pipelines)
+[![MIT License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 Deterministic profile compiler generating unified GitLab and GitHub profile Markdown from curated repository registries and live provider APIs.
 
@@ -490,3 +492,7 @@ Setup:
 | `PROFILE_COMMIT_NAME` / `PROFILE_COMMIT_EMAIL` | `profile-compiler` / `profile-compiler@noreply.gitlab.com` | Commit identity for the regenerated README. |
 
 The bot commit uses the message `docs(profile): regenerate README.md [skip ci]` and is pushed with `-o ci.skip`, so it does not trigger another pipeline. If the profile uses an ASCII header, the generated `banner.svg` lands in the cloned compiler's `resources/` and still needs syncing to the banner config's `baseUrl` host.
+
+## Changelog and License
+
+See [CHANGELOG.md](CHANGELOG.md) for project history and [LICENSE](LICENSE) for the MIT license.
