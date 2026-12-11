@@ -1,9 +1,9 @@
 @{
     RootModule         = 'profile-compiler.psm1'
-    ModuleVersion      = '0.1.0'
+    ModuleVersion      = '0.2.0'
     GUID               = '8f3c2b1a-7d4e-4c9b-9a1e-5f6d8c2b4a01'
     Author             = 'Garvey k. Snow'
-    CompanyName        = 'Phellams'
+    CompanyName        = 'sgkens'
     Copyright          = '(c) 2026 Garvey k. Snow. All rights reserved.'
     Description        = 'Deterministic profile compiler generating unified GitLab and GitHub profile Markdown from curated repository registries and live provider APIs.'
     PowerShellVersion  = '7.3'
