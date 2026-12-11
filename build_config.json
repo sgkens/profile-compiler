@@ -13,7 +13,9 @@
             "profile-compiler.psm1",
             "profile-compiler.psd1",
             "Invoke-ProfileCompiler.ps1",
-            "README.md"
+            "README.md",
+            "LICENSE",
+            "icon.png"
         ],
         "modulefolders": [
             "classification",

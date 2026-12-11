@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Profile Compiler</title>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#12243a"/>
+  <rect x="18" y="26" width="92" height="76" rx="12" fill="#1c354f" stroke="#75dfd0" stroke-width="4"/>
+  <path d="M18 44h92" stroke="#75dfd0" stroke-width="4"/>
+  <circle cx="29" cy="35" r="2.5" fill="#75dfd0"/>
+  <circle cx="38" cy="35" r="2.5" fill="#75dfd0"/>
+  <circle cx="79" cy="65" r="8" fill="#75dfd0"/>
+  <path d="M64 87a15 12 0 0 1 30 0z" fill="#75dfd0"/>
+  <path d="m31 63 9 9-9 9m15 0h10" fill="none" stroke="#ffd68a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

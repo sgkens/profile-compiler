@@ -18,13 +18,13 @@
             RequireLicenseAcceptance = $false
             LicenseUri               = 'https://choosealicense.com/licenses/mit'
             ProjectUri               = 'https://github.com/sgkens/profile-compiler'
-            IconUri                  = 'https://raw.githubusercontent.com/phellams/phellams-general-resources/main/logos/profile-compiler/dist/png/profile-compiler-logo-128x128.png'
+            IconUri                  = 'https://raw.githubusercontent.com/sgkens/profile-compiler/main/icon.png'
             # CHOCOLATE ---------------------
             ChocoDescription         = 'Deterministic profile compiler generating unified GitLab and GitHub profile Markdown from curated repository registries and live provider APIs.'
             ChocoTitle               = 'profile-compiler - Deterministic GitHub and GitLab profile Markdown compiler.'
             LicenseUrl               = 'https://choosealicense.com/licenses/mit'
             ProjectUrl               = 'https://github.com/sgkens/profile-compiler'
-            IconUrl                  = 'https://raw.githubusercontent.com/phellams/phellams-general-resources/main/logos/profile-compiler/dist/png/profile-compiler-logo-128x128.png'
+            IconUrl                  = 'https://raw.githubusercontent.com/sgkens/profile-compiler/main/icon.png'
             Docsurl                  = 'https://github.com/sgkens/profile-compiler#readme'
             MailingListUrl           = 'https://github.com/sgkens/profile-compiler/issues'
             projectSourceUrl         = 'https://github.com/sgkens/profile-compiler'

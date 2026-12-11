@@ -138,7 +138,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: |
+            ./dist
+            ./build.env
           retention-days: 7
 
   analyzer:
@@ -157,7 +159,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Ensure automator-devops is available
         shell: pwsh
@@ -186,7 +188,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Ensure automator-devops is available
         shell: pwsh
@@ -223,7 +225,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Ensure automator-devops is available
         shell: pwsh
@@ -240,8 +242,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist-choco-nuspec
-          path: ./dist/choco
-          if-no-files-found: ignore
+          path: ./dist/*/*.nuspec
+          if-no-files-found: error
           retention-days: 7
 
   mono_chocolatey_package:
@@ -260,13 +262,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Download Chocolatey nuspec artifact
         uses: actions/download-artifact@v4
         with:
           name: dist-choco-nuspec
-          path: ./dist/choco
+          path: ./dist
 
       - name: Ensure git and automator-devops
         shell: bash
@@ -306,7 +308,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Download NuGet artifact
         uses: actions/download-artifact@v4
@@ -350,7 +352,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Download NuGet artifact
         uses: actions/download-artifact@v4
@@ -398,7 +400,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Download PSGallery zip
         uses: actions/download-artifact@v4
@@ -435,7 +437,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: dist-module
-          path: ./dist
+          path: .
 
       - name: Download Chocolatey artifact
         uses: actions/download-artifact@v4
