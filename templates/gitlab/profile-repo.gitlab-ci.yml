@@ -2,7 +2,7 @@
 #
 # Copy this file to the root of your GitLab profile repository (the project named
 # `<username>/<username>`) as `.gitlab-ci.yml`, and keep your compiler configuration
-# (profile.yml, repositories.yml, icons.yml, ascii-header.txt) under `config/`.
+# (profile.yml, repositories.yml, banners.yml, ascii-header.txt) under `.config/`.
 # JSON (.json) configuration files are also accepted.
 #
 # Required CI/CD variables (Settings > CI/CD > Variables, masked):
@@ -18,7 +18,7 @@
 variables:
   PROFILE_COMPILER_REPO: "https://gitlab.com/sgkens/profile-compiler.git"
   PROFILE_COMPILER_REF: "main"              # branch or tag; pin a tag for reproducible output
-  PROFILE_CONFIG: "config/profile.yml"      # relative to this repository's root
+  PROFILE_CONFIG: ".config/profile.yml"     # relative to this repository's root
   POWERSHELL_YAML_VERSION: "0.4.12"         # powershell-yaml module, required for .yml config
   PROFILE_TARGET: "GitLab"                  # GitLab or GitHub
   PROFILE_README: "README.md"
@@ -38,7 +38,7 @@ compile-profile:
     # Config edits regenerate immediately. The bot commit only touches README.md and is
     # pushed with ci.skip, so it never re-triggers this job.
     - if: $CI_PIPELINE_SOURCE == "push"
-      changes: [config/**/*, .gitlab-ci.yml]
+      changes: [.config/**/*, .gitlab-ci.yml]
   before_script:
     - apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates > /dev/null
     - |

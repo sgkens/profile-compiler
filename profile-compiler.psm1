@@ -726,7 +726,12 @@ function Invoke-ProfileCompiler {
     $progress = @{ Completed = 0; Total = 1 }
     $script:progress = $progress
 Write-BuildProgress 'Loading configuration'
-if (-not $Configuration) { $Configuration = Resolve-ConfigFile ([System.IO.Path]::Combine($PSScriptRoot, 'config')) $null 'profile' }
+if (-not $Configuration) {
+    $Configuration = Resolve-ConfigFile (Join-Path $PSScriptRoot '.config') $null 'profile'
+    if (-not [System.IO.File]::Exists($Configuration)) {
+        throw "Missing configuration: $Configuration. Copy config.example to .config or pass -Configuration."
+    }
+}
 $Configuration = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Configuration)
 $OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $configDir = [System.IO.Path]::GetDirectoryName($Configuration)
@@ -809,6 +814,7 @@ if ($asciiHeader) {
     if ($oldBanner -cne $bannerSvg) {
         $different = $true
         if (-not $Check) {
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($bannerPath))
             [IO.File]::WriteAllText($bannerPath, $bannerSvg, [Text.UTF8Encoding]::new($false))
             Write-BuildProgress "Wrote $bannerPath"
         } else { Write-BuildProgress "Changed $bannerPath" }

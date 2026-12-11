@@ -13,6 +13,7 @@
 
 - Moved the compiler into a PowerShell module with the `Invoke-ProfileCompiler.ps1` entry point.
 - Switched the bundled configuration to YAML and added repository classification, target-specific metadata fetching, and GitHub Actions CI.
+- Moved local profile configuration to the ignored `.config/` directory and added reusable templates in `config.example/`.
 
 ### Documentation
 

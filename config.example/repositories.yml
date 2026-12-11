@@ -1,0 +1,11 @@
+# Replace this entry with your own repository and set enabled to true.
+projects:
+  - name: example-project
+    namespace: example-owner
+    enabled: false
+    status: development
+    featured: true
+    sources:
+      - provider: github
+        repository: example-owner/example-project
+        primary: true

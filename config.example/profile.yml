@@ -1,0 +1,11 @@
+name: Your Name
+asciiHeaderFile: ascii-header.txt
+tagline: Add a short description of your work.
+featuredTitle: Featured
+projectsTitle: Projects
+
+heatmap:
+  enabled: false
+
+footer:
+  enabled: true

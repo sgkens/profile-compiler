@@ -17,10 +17,11 @@
         ],
         "modulefolders": [
             "classification",
-            "config"
+            "config.example"
         ],
         "moduleexclude": [
             "automator-devops",
+            ".config",
             "dist",
             "tests"
         ]

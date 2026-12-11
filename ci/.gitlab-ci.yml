@@ -7,7 +7,7 @@ generate-profile:
     POWERSHELL_YAML_VERSION: "0.4.12"
   script:
     - pwsh -NoProfile -Command "Set-PSRepository PSGallery -InstallationPolicy Trusted; Install-Module powershell-yaml -RequiredVersion $POWERSHELL_YAML_VERSION -Scope CurrentUser"
-    - pwsh -NoProfile -File ./Invoke-ProfileCompiler.ps1 -Target All
+    - pwsh -NoProfile -File ./Invoke-ProfileCompiler.ps1 -Configuration ./config.example/profile.yml -Target All
   artifacts:
     paths: [dist/]
     expire_in: 7 days

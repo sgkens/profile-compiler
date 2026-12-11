@@ -11,14 +11,6 @@
 
 Deterministic profile compiler generating unified GitLab and GitHub profile Markdown from curated repository registries and live provider APIs.
 
-```
-  ▄──▄         ▄┐ ▄ ▄
-  █──▀ ▄─▄ ▄─▄ █- ▄ █ ▄─▄
-  ▀    ▀   ▀─▀ ▀  ▀ ▀ ▀──
-  ───────────────────────/... .. . . .
-  Garvey k. Snow        /... .. . . .
-```
-
 ---
 
 ## Foundations & Execution
@@ -37,6 +29,16 @@ Install-Module powershell-yaml -RequiredVersion 0.4.12 -Scope CurrentUser
 
 * Network connectivity to `https://gitlab.com` and `https://api.github.com`
 * Optional: Provider personal access tokens for private repositories and elevated API rate limits
+
+### Local Configuration
+
+From the compiler repository root, copy the templates and edit the files in `.config/`. Git ignores this directory in the compiler repository. The example project is disabled so the templates build without contacting provider APIs.
+
+```powershell
+Copy-Item -LiteralPath ./config.example -Destination ./.config -Recurse
+```
+
+If you still have a local `config/` from an earlier checkout, move it to `.config/` to keep your settings. You can also pass `-Configuration` to use a profile file from any directory.
 
 ### Authentication Environment Variables
 
@@ -78,10 +80,10 @@ The build reads configuration, resolves upstream metadata and CI status, classif
 ```mermaid
 flowchart TD
     subgraph Config ["Configuration Layer"]
-        P["config/profile.yml"]
-        A["config/ascii-header.txt"]
-        R["config/repositories.yml"]
-        I["config/banners.yml"]
+        P[".config/profile.yml"]
+        A[".config/ascii-header.txt"]
+        R[".config/repositories.yml"]
+        I[".config/banners.yml"]
     end
 
     subgraph Compiler ["profile-compiler.psm1 / Invoke-ProfileCompiler.ps1"]
@@ -128,10 +130,11 @@ flowchart TD
 | `Invoke-ProfileCompiler.ps1` | Script | CLI wrapper importing the module and forwarding parameters to `Invoke-ProfileCompiler`. |
 | `classification/repository-types.json` | JSON | Versioned, provider-independent repository definitions and language stack policy. |
 | `classification/RepositoryClassifier.psm1` | PowerShell | Offline classifier for the profile compiler and other tools. |
-| `config/profile.yml` | YAML | Root compiler settings, author tagline, activity heatmap, footer toggle, and optional file pointers. |
-| `config/ascii-header.txt` | Raw Text | Optional source ASCII banner art, compiled at build time into `resources/banner.svg`. |
-| `config/repositories.yml` | YAML | Curated project registry for repository sources, statuses, and optional type and stack overrides. |
-| `config/banners.yml` | YAML | Banner definitions (e.g. flamedx SVGs), placements, and optional `baseUrl` for hosted header assets. |
+| `config.example/` | Directory | Generic templates and ASCII banner for initial setup. |
+| `.config/profile.yml` | YAML | Root compiler settings, author tagline, activity heatmap, footer toggle, and optional file pointers. |
+| `.config/ascii-header.txt` | Raw Text | Optional source ASCII banner art, compiled at build time into `resources/banner.svg`. |
+| `.config/repositories.yml` | YAML | Curated project registry for repository sources, statuses, and optional type and stack overrides. |
+| `.config/banners.yml` | YAML | Banner definitions (e.g. flamedx SVGs), placements, and optional `baseUrl` for hosted header assets. |
 | `resources/` | Directory | Image assets and the optional generated `banner.svg`. |
 | `devtracker.md` | Markdown | Local development tracker ignored by Git. |
 | `dist/gitlab/README.md` | Markdown | Compiled profile document tailored for GitLab profile repositories. |
@@ -152,7 +155,7 @@ If `header.svg`, `header.png`, or `header.webp` exists in the configuration dire
 
 Every configuration file may be YAML (`.yml`, `.yaml`) or JSON (`.json`); the format is chosen by file extension, and formats can be mixed. YAML is parsed by `ConvertFrom-Yaml` (powershell-yaml) and normalized to the same object shape as JSON, so every property below behaves identically in both.
 
-The compiler probes `config/profile.yml`, `config/profile.yaml`, then `config/profile.json` by default. It uses the same extension order for the registry and optional banner asset config alongside the profile file. Explicit file settings take precedence. Multiple candidates for a file produce a warning.
+The compiler probes `.config/profile.yml`, `.config/profile.yaml`, then `.config/profile.json` beside the compiler by default. It uses the same extension order for the registry and optional banner asset config alongside the profile file. Explicit file settings take precedence. Multiple candidates for a file produce a warning.
 
 ```mermaid
 flowchart LR
@@ -164,21 +167,21 @@ flowchart LR
     Json --> Obj
 ```
 
-### 1. `config/profile.yml`
+### 1. `.config/profile.yml`
 
 Root settings controlling profile metadata and secondary configuration file paths.
 
 ```yaml
-# config/profile.yml
-name: Garvey k. Snow
-asciiHeaderFile: ""
-tagline: PowerShell · .NET · JavaScript · automation
+# .config/profile.yml
+name: Your Name
+asciiHeaderFile: ascii-header.txt
+tagline: Add a short description of your work.
 groups:
-  personal: [sgkens]
-  order: [staticcanvas, powershell-drift]
+  personal: [example-owner]
+  order: [personal, example-team]
 heatmap:
   enabled: false
-  url: https://staticcanvas.me/flamedx/terminal-bar-heatmap-animated.svg
+  url: https://example.com/profile/activity.svg
 footer:
   enabled: true
 ```
@@ -186,8 +189,8 @@ footer:
 Output is pure Markdown by default (falling back to HTML only for banners that use `align`, `width`, `height`, or `tiles`). Each project shows its bold title link and italicized description, followed by a compact metadata line with the type/stack, source links, status (`🚧 In development` or `✅` release), CI status, and update date. A `## Released Log` section lists the latest 10 repositories with releases.
 
 ```markdown
-- **[rivet](https://github.com/sgkens/rivet)** - *Repository metadata and release automation.*  
-  Automation tool, built with PowerShell · [GitHub](https://github.com/sgkens/rivet) · 🚧 In development · updated 13 Oct 2026
+- **[example-project](https://github.com/example-owner/example-project)** - *Repository metadata and release automation.*\
+  Automation tool, built with PowerShell · [GitHub](https://github.com/example-owner/example-project) · 🚧 In development · updated 13 Oct 2026
 ```
 
 | Field | Type | Required | Default | Description |
@@ -207,17 +210,17 @@ Output is pure Markdown by default (falling back to HTML only for banners that u
 | `groups.personal` | Array\<String\> | No | `[]` | Namespaces merged into one personal group, shown first unless `groups.order` places it. Group key: `personal`. |
 | `groups.personalTitle` | String | No | `Personal` | Heading of the personal group. |
 | `groups.order` | Array\<String\> | No | `[]` | Group keys (namespaces, or `personal`) in display order. Unlisted groups follow alphabetically; entries matching no group produce a warning. |
-| `groups.titles` | Object | No | `{}` | Map of namespace to display heading, e.g. `{ staticcanvas: Static Canvas }`. |
-| `banners` | Array | No | `[]` | Optional inline banners (in addition to `config/banners.yml`). See [Image Banners](#image-banners). |
+| `groups.titles` | Object | No | `{}` | Map of namespace to display heading, e.g. `{ example-team: Example Team }`. |
+| `banners` | Array | No | `[]` | Optional inline banners (in addition to `.config/banners.yml`). See [Image Banners](#image-banners). |
 
 #### Image Banners
 
-Banners embed externally hosted images, such as SVG metrics generated by flamedx, at fixed points in the generated Markdown. Define them in `config/banners.yml` (or inline under `banners` in `profile.yml`). Multiple banners can share a placement; they render in array order. Single-image banners without `align`, `width`, or `height` render as pure Markdown (`![alt](url)` or `[![alt](url)](link)`); aligned, sized, or `tiles` banners render as HTML.
+Banners embed externally hosted images, such as SVG metrics generated by flamedx, at fixed points in the generated Markdown. Define them in `.config/banners.yml` (or inline under `banners` in `profile.yml`). Multiple banners can share a placement; they render in array order. Single-image banners without `align`, `width`, or `height` render as pure Markdown (`![alt](url)` or `[![alt](url)](link)`); aligned, sized, or `tiles` banners render as HTML.
 
 Supported placements: `before:` or `after:` followed by `header`, `profile` (`before:profile` renders right after the header/tagline; `after:profile` renders before the footer), `featured`, `projects`, `released`, `activity`, `footer`, or `group:<key>`.
 
 ```yaml
-# config/profile.yml (excerpt)
+# .config/profile.yml (excerpt)
 banners:
   - url: https://example-bucket.s3.amazonaws.com/flamedx/language-breakdown.svg
     alt: Language breakdown
@@ -225,16 +228,16 @@ banners:
     align: center
     width: 800
 
-  - url: https://example-bucket.s3.amazonaws.com/flamedx/phellams.svg
-    alt: phellams activity
-    placement: after:group:phellams
+  - url: https://example-bucket.s3.amazonaws.com/flamedx/example-team.svg
+    alt: Example Team activity
+    placement: after:group:example-team
     targets: [github]
 
   - placement: after:featured
     align: center
     tiles:
-      - { url: https://example-bucket.s3.amazonaws.com/flamedx/gitlab.svg, alt: GitLab, link: https://gitlab.com/sgkens, width: 200, height: 40 }
-      - { url: https://example-bucket.s3.amazonaws.com/flamedx/github.svg, alt: GitHub, link: https://github.com/sgkens, width: 200, height: 40 }
+      - { url: https://example-bucket.s3.amazonaws.com/flamedx/gitlab.svg, alt: GitLab, link: https://gitlab.com/example-owner, width: 200, height: 40 }
+      - { url: https://example-bucket.s3.amazonaws.com/flamedx/github.svg, alt: GitHub, link: https://github.com/example-owner, width: 200, height: 40 }
 ```
 
 | Property | Type | Required | Default | Description |
@@ -279,24 +282,24 @@ Tiles are joined with no whitespace so they sit flush, but each tile scales and 
 
 ---
 
-### 2. `config/repositories.yml`
+### 2. `.config/repositories.yml`
 
 Defines the explicit list of projects to include in the profile. Unconfigured repositories are never auto-discovered.
 
 ```yaml
-# config/repositories.yml
+# .config/repositories.yml
 projects:
-- name: vulture
-  namespace: phellams
+- name: example-project
+  namespace: example-owner
   status: development
   category: powershell-module
   featured: true
   sources:
   - provider: gitlab
-    repository: phellams/vulture
+    repository: example-owner/example-project
     primary: true
   - provider: github
-    repository: phellams/vulture
+    repository: example-owner/example-project
 ```
 
 #### Project Object Properties
@@ -401,11 +404,11 @@ pwsh -NoProfile -File tests/BannersAndFooter.Tests.ps1
 
 ---
 
-### 3. `config/banners.yml`
+### 3. `.config/banners.yml`
 
 ```yaml
-# config/banners.yml (excerpt)
-baseUrl: https://r2os.staticcanvas.me/sgkens-profile/
+# .config/banners.yml (excerpt)
+baseUrl: https://example.com/profile/
 banners:
   - url: https://example.com/flamedx-stats.svg
     alt: Repository stats
@@ -425,7 +428,7 @@ Parameters accepted by `Invoke-ProfileCompiler.ps1` and `Invoke-ProfileCompiler`
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `-Configuration` | String | No | probed `./config/profile.yml`/`.yaml`/`.json` | Path to the profile configuration file (YAML or JSON). |
+| `-Configuration` | String | No | probed `./.config/profile.yml`/`.yaml`/`.json` | Path to the profile configuration file (YAML or JSON). |
 | `-Target` | String | No | `All` | Target platform output (`All`, `GitLab`, `GitHub`). Single targets only call that provider's API. |
 | `-OutputDirectory` | String | No | `./dist` | Destination root directory for generated platform subdirectories. |
 | `-ClassificationCatalog` | String | No | profile setting or bundled catalog | Path to a JSON catalog. A relative path is resolved from the current directory. |
@@ -438,7 +441,7 @@ Parameters accepted by `Invoke-ProfileCompiler.ps1` and `Invoke-ProfileCompiler`
 
 ## Continuous Integration Pipeline
 
-The compiler prints plain-text progress lines such as `[ 35%] Fetching language breakdown from gitlab/sgkens/rivet`. The percentage is based on completed work units. Configuration, each enabled project, each target render, and optional banner generation count as one unit each. Requests for the current project share its progress percentage.
+The compiler prints plain-text progress lines such as `[ 35%] Fetching language breakdown from gitlab/example-owner/example-project`. The percentage is based on completed work units. Configuration, each enabled project, each target render, and optional banner generation count as one unit each. Requests for the current project share its progress percentage.
 
 The root `.gitlab-ci.yml` includes `ci/.gitlab-ci.yml`, which defines the build job.
 
@@ -453,22 +456,22 @@ generate-profile:
     POWERSHELL_YAML_VERSION: "0.4.12"
   script:
     - pwsh -NoProfile -Command "Set-PSRepository PSGallery -InstallationPolicy Trusted; Install-Module powershell-yaml -RequiredVersion $POWERSHELL_YAML_VERSION -Scope CurrentUser"
-    - pwsh -NoProfile -File ./Invoke-ProfileCompiler.ps1 -Target All
+    - pwsh -NoProfile -File ./Invoke-ProfileCompiler.ps1 -Configuration ./config.example/profile.yml -Target All
   artifacts:
     paths: [dist/]
     expire_in: 7 days
 ```
 
-`dist/` is `.gitignore`d and only materializes as a CI artifact — it's not committed. `resources/*.svg`, including the compiler-generated `resources/banner.svg`, are **not** uploaded by this pipeline; they're source files synced out-of-band to the object storage host named in `config/banners.yml`'s `baseUrl`. Regenerate and re-sync `banner.svg` any time `config/ascii-header.txt` changes.
+GitLab uses the checked-in example configuration and retains the generated Markdown in `dist/` for seven days. For a local profile, publish the generated `resources/banner.svg` to the host configured by `baseUrl` in `.config/banners.yml`. Git ignores both generated paths in the compiler repository.
 
 ### Profile Repository Pipeline
 
-`templates/gitlab/profile-repo.gitlab-ci.yml` is a pipeline for the profile repository itself (the `<username>/<username>` project). It clones profile-compiler, compiles the README from the profile repository's own `config/`, and commits the result back to the default branch.
+`templates/gitlab/profile-repo.gitlab-ci.yml` is a pipeline for the profile repository itself (the `<username>/<username>` project). It clones profile-compiler, compiles the README from the profile repository's own `.config/`, and commits the result back to the default branch.
 
 ```mermaid
 flowchart LR
-    Trigger["schedule / manual run /<br/>push touching config/"] --> Clone["git clone profile-compiler<br/>@ PROFILE_COMPILER_REF"]
-    Clone --> Build["Invoke-ProfileCompiler.ps1<br/>-Configuration config/profile.yml"]
+    Trigger["schedule / manual run /<br/>push touching .config/"] --> Clone["git clone profile-compiler<br/>@ PROFILE_COMPILER_REF"]
+    Clone --> Build["Invoke-ProfileCompiler.ps1<br/>-Configuration .config/profile.yml"]
     Build --> Diff{"README.md<br/>changed?"}
     Diff -- no --> Done["exit 0"]
     Diff -- yes --> Push["commit + push -o ci.skip<br/>via PROFILE_PUSH_TOKEN"]
@@ -477,7 +480,7 @@ flowchart LR
 Setup:
 
 1. Copy the template to the profile repository root as `.gitlab-ci.yml`.
-2. Copy `config/` from this repository into the profile repository and edit it.
+2. Copy `config.example/` to `.config/` in the profile repository, customize it, and commit it there for CI.
 3. Create a project access token with `write_repository` scope and a role allowed to push to the default branch, and store it as the masked CI/CD variable `PROFILE_PUSH_TOKEN`. Optionally add `GITLAB_TOKEN` / `GITHUB_TOKEN`.
 4. Add a pipeline schedule (for example daily) so commit, release and CI status data stays current.
 
@@ -485,7 +488,7 @@ Setup:
 | --- | --- | --- |
 | `PROFILE_COMPILER_REPO` | `https://gitlab.com/sgkens/profile-compiler.git` | Compiler clone URL. |
 | `PROFILE_COMPILER_REF` | `main` | Branch or tag to clone. Pin a tag for reproducible output. |
-| `PROFILE_CONFIG` | `config/profile.yml` | Configuration path relative to the profile repository root (YAML or JSON). |
+| `PROFILE_CONFIG` | `.config/profile.yml` | Configuration path relative to the profile repository root (YAML or JSON). |
 | `POWERSHELL_YAML_VERSION` | `0.4.12` | powershell-yaml version installed before the build. |
 | `PROFILE_TARGET` | `GitLab` | `GitLab` or `GitHub` render target. |
 | `PROFILE_README` | `README.md` | Output path in the profile repository. |
