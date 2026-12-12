@@ -1,1 +1,7 @@
 dist/
+/.config/
+/resources/banner.svg
+/devtracker.md
+automator-devops/
+build.env
+coverage.xml

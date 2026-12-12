@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.1.0",
+  "languageAliases": {"TSX":"TypeScript","JSX":"JavaScript"},
+  "stackPolicy": {"dominantMin":80,"pairEachMin":25,"pairTotalMin":75,"primaryMin":50},
+  "definitions": [
+    {
+      "id": "desktop.tauri", "label": "Desktop app (Tauri)", "group": "desktop", "kind": "type",
+      "rules": [
+        {"id":"tauri-config","confidence":"high","priority":100,"all":[{"paths":["tauri.conf.json","tauri.conf.json5","Tauri.toml","src-tauri/tauri.conf.json","src-tauri/tauri.conf.json5","src-tauri/Tauri.toml"]}]},
+        {"id":"tauri-packages","confidence":"medium","priority":96,"all":[{"signals":["npm:dependency:@tauri-apps/cli"]},{"signals":["npm:dependency:@tauri-apps/api"]}]}
+      ]
+    },
+    {
+      "id": "desktop.electron", "label": "Desktop app (Electron)", "group": "desktop", "kind": "type",
+      "rules": [
+        {"id":"electron-config","confidence":"high","priority":98,"all":[{"paths":["forge.config.*","electron.forge.config.*","electron.vite.config.*","electron-builder.config.*","electron-builder.yml","electron-builder.yaml","electron-builder.json","electron-builder.json5"]},{"signals":["npm:dependency:electron","npm:dependency:@electron-forge/cli","npm:dependency:electron-builder","npm:dependency:electron-vite"]}]},
+        {"id":"electron-main","confidence":"medium","priority":95,"all":[{"signals":["npm:dependency:electron"]},{"signals":["npm:main"]}]}
+      ]
+    },
+    {"id":"desktop.dotnet","label":"Desktop app (.NET)","group":"desktop","kind":"type","rules":[
+      {"id":"dotnet-desktop-sdk","confidence":"high","priority":93,"all":[{"signals":["dotnet:wpf-app","dotnet:winforms-app","dotnet:avalonia-app"]}]}
+    ]},
+    {"id":"desktop.wpf","label":"Desktop app (WPF)","group":"desktop","kind":"type","rules":[
+      {"id":"wpf-executable","confidence":"high","priority":95,"all":[{"signals":["dotnet:wpf-app"]}]}
+    ]},
+    {"id":"desktop.winforms","label":"Desktop app (Windows Forms)","group":"desktop","kind":"type","rules":[
+      {"id":"winforms-executable","confidence":"high","priority":95,"all":[{"signals":["dotnet:winforms-app"]}]}
+    ]},
+    {"id":"desktop.avalonia","label":"Desktop app (Avalonia)","group":"desktop","kind":"type","rules":[
+      {"id":"avalonia-executable","confidence":"high","priority":95,"all":[{"signals":["dotnet:avalonia-app"]}]}
+    ]},
+    {"id":"app.maui","label":"Cross-platform app (.NET MAUI)","group":"cross-platform","kind":"type","rules":[
+      {"id":"maui-executable","confidence":"high","priority":95,"all":[{"signals":["dotnet:maui-app"]}]}
+    ]},
+    {"id":"desktop.qt","label":"Desktop app (Qt)","group":"desktop","kind":"type","rules":[
+      {"id":"qt-ui","confidence":"medium","priority":88,"all":[{"signals":["qt:gui"]}]}
+    ]},
+    {"id":"mobile.flutter","label":"Mobile app (Flutter)","group":"mobile","kind":"type","rules":[
+      {"id":"flutter-platform","confidence":"high","priority":94,"all":[{"paths":["pubspec.yaml"]},{"paths":[".metadata"]},{"paths":["android","ios","android/app/build.gradle","ios/Runner.xcodeproj"]}]}
+    ]},
+    {"id":"mobile.react-native","label":"Mobile app (React Native)","group":"mobile","kind":"type","rules":[
+      {"id":"react-native-platform","confidence":"high","priority":94,"all":[{"signals":["npm:runtime:react-native"]},{"paths":["android","ios","react-native.config.js"]}]}
+    ]},
+    {"id":"mobile.expo","label":"Mobile app (Expo)","group":"mobile","kind":"type","rules":[
+      {"id":"expo-config","confidence":"high","priority":96,"all":[{"signals":["npm:runtime:expo"]},{"paths":["app.json","app.config.js","app.config.ts"]}]}
+    ]},
+    {"id":"mobile.android","label":"Android app","group":"mobile","kind":"type","rules":[
+      {"id":"android-app-module","confidence":"high","priority":89,"all":[{"signals":["android:application-plugin"]}]},
+      {"id":"android-app-tree","confidence":"medium","priority":85,"all":[{"paths":["settings.gradle","settings.gradle.kts"]},{"paths":["app/src/main/AndroidManifest.xml"]},{"paths":["app/build.gradle","app/build.gradle.kts"]}]}
+    ]},
+    {"id":"apple.xcode","label":"Apple platform project (Xcode)","group":"ecosystem","kind":"type","rules":[
+      {"id":"xcode-project","confidence":"medium","priority":62,"all":[{"paths":["*.xcodeproj","*.xcworkspace"]}]}
+    ]},
+    {"id":"extension.browser","label":"Browser extension","group":"extensions","kind":"type","rules":[
+      {"id":"webextension-manifest","confidence":"high","priority":98,"all":[{"signals":["webextension:manifest"]}]}
+    ]},
+    {"id":"extension.vscode","label":"VS Code extension","group":"extensions","kind":"type","rules":[
+      {"id":"vscode-manifest","confidence":"high","priority":97,"all":[{"signals":["npm:engine:vscode"]},{"signals":["vscode:contributes","vscode:activation-events","vscode:extension-entry"]}]}
+    ]},
+    {"id":"extension.wordpress","label":"WordPress plugin","group":"extensions","kind":"type","rules":[
+      {"id":"wordpress-plugin-header","confidence":"high","priority":95,"all":[{"signals":["wordpress:plugin-header"]}]}
+    ]},
+    {"id":"extension.github-action","label":"GitHub Action","group":"extensions","kind":"type","rules":[
+      {"id":"action-manifest","confidence":"high","priority":94,"all":[{"signals":["github:action-manifest"]}]},
+      {"id":"action-root-manifest","confidence":"medium","priority":88,"all":[{"paths":["action.yml","action.yaml"]}]}
+    ]},
+    {"id":"extension.terraform-provider","label":"Terraform provider","group":"extensions","kind":"type","rules":[
+      {"id":"terraform-provider-sdk","confidence":"high","priority":94,"all":[{"signals":["terraform:provider-sdk"]},{"paths":["go.mod"]}]}
+    ]},
+    {"id":"web.next","label":"Web app (Next.js)","group":"web","kind":"type","rules":[
+      {"id":"next-config","confidence":"high","priority":89,"all":[{"paths":["next.config.js","next.config.mjs","next.config.cjs","next.config.ts"]}]},
+      {"id":"next-runtime","confidence":"medium","priority":82,"all":[{"signals":["npm:runtime:next"]}]}
+    ]},
+    {"id":"web.nuxt","label":"Web app (Nuxt)","group":"web","kind":"type","rules":[
+      {"id":"nuxt-config","confidence":"high","priority":89,"all":[{"paths":["nuxt.config.js","nuxt.config.mjs","nuxt.config.ts"]}]},
+      {"id":"nuxt-runtime","confidence":"medium","priority":82,"all":[{"signals":["npm:runtime:nuxt"]}]}
+    ]},
+    {"id":"web.sveltekit","label":"Web app (SvelteKit)","group":"web","kind":"type","rules":[
+      {"id":"sveltekit-config","confidence":"high","priority":89,"all":[{"signals":["npm:dependency:@sveltejs/kit"]},{"paths":["svelte.config.js","svelte.config.ts"]}]},
+      {"id":"sveltekit-package","confidence":"medium","priority":82,"all":[{"signals":["npm:dependency:@sveltejs/kit"]}]}
+    ]},
+    {"id":"web.angular","label":"Web project (Angular)","group":"web","kind":"type","rules":[
+      {"id":"angular-workspace","confidence":"high","priority":88,"all":[{"paths":["angular.json"]},{"signals":["npm:dependency:@angular/core"]}]}
+    ]},
+    {"id":"web.remix","label":"Web app (Remix)","group":"web","kind":"type","rules":[
+      {"id":"remix-config","confidence":"high","priority":88,"all":[{"paths":["remix.config.js","remix.config.ts","vite.config.ts","vite.config.js"]},{"signals":["npm:runtime:@remix-run/react"]}]}
+    ]},
+    {"id":"web.django","label":"Web app (Django)","group":"web","kind":"type","rules":[
+      {"id":"django-startproject","confidence":"medium","priority":84,"all":[{"paths":["manage.py"]},{"paths":["pyproject.toml","requirements.txt","Pipfile","*/settings.py"]}]}
+    ]},
+    {"id":"web.rails","label":"Web app (Rails)","group":"web","kind":"type","rules":[
+      {"id":"rails-application","confidence":"high","priority":89,"all":[{"paths":["Gemfile"]},{"paths":["config/application.rb","bin/rails"]}]}
+    ]},
+    {"id":"web.laravel","label":"Web app (Laravel)","group":"web","kind":"type","rules":[
+      {"id":"laravel-artisan","confidence":"high","priority":89,"all":[{"paths":["artisan"]},{"paths":["composer.json"]}]}
+    ]},
+    {"id":"web.vite","label":"Web project (Vite)","group":"web","kind":"type","rules":[
+      {"id":"vite-entry","confidence":"medium","priority":65,"all":[{"paths":["index.html"]},{"paths":["vite.config.*"]}]}
+    ]},
+    {"id":"web.static","label":"Static web project","group":"web","kind":"type","rules":[
+      {"id":"html-entry","confidence":"medium","priority":43,"all":[{"paths":["index.html"]},{"language":{"names":["HTML"],"min":50}}]}
+    ]},
+    {"id":"web.frontend","label":"Web project","group":"web","kind":"type","rules":[
+      {"id":"web-entry-stack","confidence":"low","priority":46,"all":[{"paths":["index.html"]},{"language":{"names":["HTML"],"min":5}},{"language":{"names":["JavaScript","TypeScript"],"min":15}}]}
+    ]},
+    {"id":"website.astro","label":"Website (Astro)","group":"website","kind":"type","rules":[
+      {"id":"astro-config","confidence":"high","priority":86,"all":[{"paths":["astro.config.*"]}]},
+      {"id":"astro-package","confidence":"medium","priority":79,"all":[{"signals":["npm:runtime:astro"]}]}
+    ]},
+    {"id":"website.hugo","label":"Website (Hugo)","group":"website","kind":"type","rules":[
+      {"id":"hugo-config","confidence":"high","priority":86,"all":[{"paths":["hugo.toml","hugo.yaml","hugo.yml","hugo.json","config/_default/hugo.toml"]}]}
+    ]},
+    {"id":"website.eleventy","label":"Website (Eleventy)","group":"website","kind":"type","rules":[
+      {"id":"eleventy-config","confidence":"high","priority":86,"all":[{"paths":[".eleventy.*","eleventy.config.*"]}]},
+      {"id":"eleventy-package","confidence":"medium","priority":78,"all":[{"signals":["npm:dependency:@11ty/eleventy"]}]}
+    ]},
+    {"id":"website.jekyll","label":"Website (Jekyll)","group":"website","kind":"type","rules":[
+      {"id":"jekyll-structure","confidence":"medium","priority":79,"all":[{"paths":["_config.yml"]},{"paths":["_posts","_layouts","_posts/*","_layouts/*"]}]}
+    ]},
+    {"id":"docs.mkdocs","label":"Documentation site (MkDocs)","group":"documentation","kind":"type","rules":[
+      {"id":"mkdocs-config","confidence":"high","priority":87,"all":[{"paths":["mkdocs.yml","mkdocs.yaml"]}]}
+    ]},
+    {"id":"docs.docusaurus","label":"Documentation site (Docusaurus)","group":"documentation","kind":"type","rules":[
+      {"id":"docusaurus-config","confidence":"high","priority":88,"all":[{"paths":["docusaurus.config.*"]}]}
+    ]},
+    {"id":"docs.sphinx","label":"Documentation site (Sphinx)","group":"documentation","kind":"type","rules":[
+      {"id":"sphinx-structure","confidence":"medium","priority":75,"all":[{"paths":["docs/conf.py","source/conf.py","conf.py"]},{"paths":["docs/index.rst","source/index.rst","index.rst"]}]}
+    ]},
+    {"id":"docs.mdbook","label":"Documentation site (mdBook)","group":"documentation","kind":"type","rules":[
+      {"id":"mdbook-config","confidence":"high","priority":84,"all":[{"paths":["book.toml"]},{"paths":["src/SUMMARY.md","src"]}]}
+    ]},
+    {"id":"service.aspnet","label":"Web project (ASP.NET Core)","group":"service","kind":"type","rules":[
+      {"id":"aspnet-web-sdk","confidence":"high","priority":88,"all":[{"signals":["dotnet:web-sdk"]}]}
+    ]},
+    {"id":"web.blazor-wasm","label":"Web app (Blazor WebAssembly)","group":"web","kind":"type","rules":[
+      {"id":"blazor-wasm-sdk","confidence":"high","priority":90,"all":[{"signals":["dotnet:blazor-wasm-sdk"]}]}
+    ]},
+    {"id":"service.dotnet-worker","label":"Worker service (.NET)","group":"service","kind":"type","rules":[
+      {"id":"dotnet-worker-sdk","confidence":"high","priority":88,"all":[{"signals":["dotnet:worker-sdk"]}]}
+    ]},
+    {"id":"service.python-api","label":"API service (Python)","group":"service","kind":"type","rules":[
+      {"id":"python-api-entry","confidence":"high","priority":86,"all":[{"signals":["python:asgi-app","python:wsgi-app"]}]}
+    ]},
+    {"id":"service.node-api","label":"API service (Node.js)","group":"service","kind":"type","rules":[
+      {"id":"node-server-entry","confidence":"medium","priority":76,"all":[{"signals":["npm:runtime:express","npm:runtime:fastify","npm:runtime:@nestjs/core"]},{"paths":["server.js","server.ts","src/server.ts","src/server.js","nest-cli.json"]}]}
+    ]},
+    {"id":"service.serverless","label":"Serverless application","group":"service","kind":"type","rules":[
+      {"id":"serverless-manifest","confidence":"high","priority":87,"all":[{"paths":["serverless.yml","serverless.yaml","serverless.ts","serverless.js"]}]}
+    ]},
+    {"id":"cli.command-line","label":"Command-line tool","group":"cli","kind":"type","rules":[
+      {"id":"npm-bin","confidence":"high","priority":80,"all":[{"signals":["npm:bin"]}]},
+      {"id":"python-cli-entry","confidence":"high","priority":80,"all":[{"signals":["python:console-scripts"]}]},
+      {"id":"cli-entry","confidence":"high","priority":80,"all":[{"signals":["cargo:cli","go:cli","dotnet:global-tool"]}]}
+    ]},
+    {"id":"library.powershell","label":"PowerShell module","group":"library","kind":"type","aliases":["powershell-module"],"rules":[
+      {"id":"powershell-module-file","confidence":"high","priority":78,"all":[{"paths":["*.psm1"]}]}
+    ]},
+    {"id":"library.javascript","label":"JavaScript library","group":"library","kind":"type","aliases":["javascript-library"],"rules":[]},
+    {"id":"project.javascript-package","label":"JavaScript package","group":"ecosystem","kind":"type","rules":[
+      {"id":"npm-exports","confidence":"medium","priority":63,"all":[{"signals":["npm:public-exports"]}]}
+    ]},
+    {"id":"library.rust","label":"Rust library","group":"library","kind":"type","rules":[
+      {"id":"cargo-lib","confidence":"high","priority":78,"all":[{"signals":["cargo:lib"]}]},
+      {"id":"cargo-conventional-library","confidence":"medium","priority":67,"all":[{"paths":["Cargo.toml"]},{"paths":["src/lib.rs"]}]}
+    ]},
+    {"id":"library.python","label":"Python library","group":"library","kind":"type","rules":[
+      {"id":"python-library-metadata","confidence":"high","priority":77,"all":[{"signals":["python:library"]}]}
+    ]},
+    {"id":"library.dotnet","label":".NET library","group":"library","kind":"type","rules":[
+      {"id":"dotnet-library-output","confidence":"high","priority":78,"all":[{"signals":["dotnet:library"]}]}
+    ]},
+    {"id":"library.swift","label":"Swift library","group":"library","kind":"type","rules":[
+      {"id":"swift-library-product","confidence":"high","priority":78,"all":[{"signals":["swift:library-product"]}]}
+    ]},
+    {"id":"game.godot","label":"Game project (Godot)","group":"game","kind":"type","rules":[
+      {"id":"godot-project","confidence":"high","priority":94,"all":[{"paths":["project.godot"]}]}
+    ]},
+    {"id":"game.unity","label":"Game project (Unity)","group":"game","kind":"type","rules":[
+      {"id":"unity-project","confidence":"high","priority":94,"all":[{"paths":["Assets","Assets/*"]},{"paths":["ProjectSettings","ProjectSettings/ProjectVersion.txt"]},{"paths":["Packages","Packages/manifest.json"]}]}
+    ]},
+    {"id":"game.unreal","label":"Game project (Unreal Engine)","group":"game","kind":"type","rules":[
+      {"id":"unreal-project","confidence":"high","priority":94,"all":[{"paths":["*.uproject"]}]}
+    ]},
+    {"id":"game.gamemaker","label":"Game project (GameMaker)","group":"game","kind":"type","rules":[
+      {"id":"gamemaker-project","confidence":"high","priority":94,"all":[{"paths":["*.yyp"]},{"paths":["objects","rooms","objects/*","rooms/*"]}]}
+    ]},
+    {"id":"hardware.zephyr","label":"Embedded firmware (Zephyr)","group":"hardware","kind":"type","rules":[
+      {"id":"zephyr-workspace","confidence":"medium","priority":86,"all":[{"paths":["west.yml"]},{"paths":["prj.conf"]},{"paths":["CMakeLists.txt"]}]},
+      {"id":"zephyr-build","confidence":"high","priority":91,"all":[{"signals":["embedded:zephyr-cmake"]},{"paths":["prj.conf"]}]}
+    ]},
+    {"id":"hardware.platformio","label":"Embedded project (PlatformIO)","group":"hardware","kind":"type","rules":[
+      {"id":"platformio-config","confidence":"high","priority":88,"all":[{"paths":["platformio.ini"]}]}
+    ]},
+    {"id":"hardware.arduino","label":"Arduino sketch","group":"hardware","kind":"type","rules":[
+      {"id":"arduino-sketch","confidence":"medium","priority":78,"all":[{"paths":["*.ino"]}]}
+    ]},
+    {"id":"hardware.fpga","label":"FPGA design project","group":"hardware","kind":"type","rules":[
+      {"id":"fpga-project","confidence":"high","priority":89,"all":[{"paths":["*.xpr","*.qpf"]},{"language":{"names":["Verilog","SystemVerilog","VHDL"],"min":15}}]}
+    ]},
+    {"id":"robotics.ros","label":"Robotics package (ROS)","group":"hardware","kind":"type","rules":[
+      {"id":"ros-package","confidence":"high","priority":88,"all":[{"signals":["ros:package-manifest"]},{"paths":["package.xml"]}]}
+    ]},
+    {"id":"data.dbt","label":"Data transformation project (dbt)","group":"data","kind":"type","rules":[
+      {"id":"dbt-project","confidence":"high","priority":90,"all":[{"paths":["dbt_project.yml"]}]}
+    ]},
+    {"id":"data.notebooks","label":"Notebook project","group":"data","kind":"type","rules":[
+      {"id":"notebook-content","confidence":"medium","priority":66,"all":[{"paths":["*.ipynb","notebooks/*.ipynb","notebooks"]},{"language":{"names":["Jupyter Notebook"],"min":50}}]}
+    ]},
+    {"id":"data.r-package","label":"R package","group":"data","kind":"type","rules":[
+      {"id":"r-package-metadata","confidence":"high","priority":79,"all":[{"paths":["DESCRIPTION"]},{"paths":["NAMESPACE"]},{"paths":["R","R/*"]}]}
+    ]},
+    {"id":"data.mlflow","label":"ML model package (MLflow)","group":"data","kind":"type","rules":[
+      {"id":"mlflow-model-metadata","confidence":"high","priority":88,"all":[{"paths":["MLmodel"]},{"paths":["conda.yaml","python_env.yaml","requirements.txt"]}]}
+    ]},
+    {"id":"infra.terraform","label":"Infrastructure project (Terraform or OpenTofu)","group":"infrastructure","kind":"type","rules":[
+      {"id":"terraform-root","confidence":"high","priority":78,"all":[{"paths":["*.tf","*.tofu"]},{"paths":[".terraform.lock.hcl","variables.tf","outputs.tf","versions.tf","providers.tf"]}]},
+      {"id":"terraform-content","confidence":"medium","priority":67,"all":[{"paths":["*.tf","*.tofu"]},{"language":{"names":["HCL","OpenTofu"],"min":50}}]}
+    ]},
+    {"id":"infra.helm","label":"Helm chart","group":"infrastructure","kind":"type","rules":[
+      {"id":"helm-chart","confidence":"high","priority":79,"all":[{"paths":["Chart.yaml"]},{"paths":["values.yaml","templates","templates/*"]}]}
+    ]},
+    {"id":"infra.kustomize","label":"Kubernetes configuration (Kustomize)","group":"infrastructure","kind":"type","rules":[
+      {"id":"kustomize-config","confidence":"high","priority":75,"all":[{"paths":["kustomization.yaml","kustomization.yml","Kustomization"]}]}
+    ]},
+    {"id":"infra.ansible","label":"Ansible automation","group":"infrastructure","kind":"type","rules":[
+      {"id":"ansible-structure","confidence":"medium","priority":73,"all":[{"paths":["ansible.cfg","galaxy.yml"]},{"paths":["playbooks","roles","plugins","playbooks/*","roles/*","plugins/*"]}]}
+    ]},
+    {"id":"infra.pulumi","label":"Infrastructure project (Pulumi)","group":"infrastructure","kind":"type","rules":[
+      {"id":"pulumi-project","confidence":"high","priority":81,"all":[{"paths":["Pulumi.yaml","Pulumi.yml"]}]}
+    ]},
+    {"id":"infra.container-image","label":"Container image","group":"infrastructure","kind":"type","aliases":["multi-purpose-image"],"rules":[
+      {"id":"dockerfile-led","confidence":"medium","priority":70,"all":[{"paths":["Dockerfile","Containerfile"]},{"language":{"names":["Dockerfile"],"min":50}}]}
+    ]},
+    {"id":"project.dotnet","label":".NET project","group":"ecosystem","kind":"type","rules":[
+      {"id":"dotnet-project-file","confidence":"high","priority":38,"all":[{"paths":["*.csproj","*.fsproj","*.vbproj","*.sln","*.slnx"]}]},
+      {"id":"dotnet-project-manifest","confidence":"high","priority":38,"all":[{"signals":["dotnet:project-manifest"]}]}
+    ]},
+    {"id":"project.rust","label":"Rust project","group":"ecosystem","kind":"type","rules":[
+      {"id":"cargo-manifest","confidence":"high","priority":38,"all":[{"paths":["Cargo.toml"]}]}
+    ]},
+    {"id":"project.go","label":"Go module","group":"ecosystem","kind":"type","rules":[
+      {"id":"go-module","confidence":"high","priority":38,"all":[{"paths":["go.mod"]}]}
+    ]},
+    {"id":"project.python","label":"Python project","group":"ecosystem","kind":"type","rules":[
+      {"id":"python-project-file","confidence":"medium","priority":38,"all":[{"paths":["pyproject.toml","setup.py","Pipfile"]},{"language":{"names":["Python"],"min":25}}]}
+    ]},
+    {"id":"project.jvm","label":"JVM project","group":"ecosystem","kind":"type","rules":[
+      {"id":"jvm-build","confidence":"medium","priority":38,"all":[{"paths":["pom.xml","build.gradle","build.gradle.kts","build.sbt"]},{"language":{"names":["Java","Kotlin","Scala","Groovy"],"min":25}}]}
+    ]},
+    {"id":"project.deno","label":"Deno project","group":"ecosystem","kind":"type","rules":[
+      {"id":"deno-config","confidence":"high","priority":39,"all":[{"paths":["deno.json","deno.jsonc"]}]}
+    ]},
+    {"id":"project.php","label":"PHP project","group":"ecosystem","kind":"type","rules":[
+      {"id":"composer-manifest","confidence":"high","priority":38,"all":[{"paths":["composer.json"]}]}
+    ]},
+    {"id":"project.ruby","label":"Ruby project","group":"ecosystem","kind":"type","rules":[
+      {"id":"ruby-bundler","confidence":"high","priority":38,"all":[{"paths":["Gemfile","*.gemspec"]}]}
+    ]},
+    {"id":"project.elixir","label":"Elixir project","group":"ecosystem","kind":"type","rules":[
+      {"id":"elixir-mix","confidence":"high","priority":38,"all":[{"paths":["mix.exs"]}]}
+    ]},
+    {"id":"project.swift","label":"Swift package","group":"ecosystem","kind":"type","rules":[
+      {"id":"swift-package","confidence":"high","priority":38,"all":[{"paths":["Package.swift"]}]}
+    ]},
+    {"id":"project.dart","label":"Dart project","group":"ecosystem","kind":"type","rules":[
+      {"id":"dart-pubspec","confidence":"high","priority":38,"all":[{"paths":["pubspec.yaml"]}]}
+    ]},
+    {"id":"project.zig","label":"Zig project","group":"ecosystem","kind":"type","rules":[
+      {"id":"zig-build","confidence":"high","priority":38,"all":[{"paths":["build.zig","build.zig.zon"]}]}
+    ]},
+    {"id":"project.julia","label":"Julia project","group":"ecosystem","kind":"type","rules":[
+      {"id":"julia-project-file","confidence":"medium","priority":38,"all":[{"paths":["Project.toml","JuliaProject.toml"]},{"language":{"names":["Julia"],"min":25}}]}
+    ]},
+    {"id":"project.haskell","label":"Haskell project","group":"ecosystem","kind":"type","rules":[
+      {"id":"haskell-build","confidence":"high","priority":38,"all":[{"paths":["*.cabal","cabal.project","stack.yaml"]},{"language":{"names":["Haskell"],"min":25}}]}
+    ]},
+    {"id":"project.lua","label":"Lua package","group":"ecosystem","kind":"type","rules":[
+      {"id":"luarocks-package","confidence":"high","priority":38,"all":[{"paths":["*.rockspec"]}]}
+    ]},
+    {"id":"project.native","label":"Native software project","group":"ecosystem","kind":"type","rules":[
+      {"id":"native-build","confidence":"medium","priority":38,"all":[{"paths":["CMakeLists.txt","meson.build","configure.ac"]},{"language":{"names":["C","C++","Objective-C"],"min":25}}]}
+    ]},
+    {"id":"tool.git-wrapper","label":"Git wrapper","group":"cli","kind":"type","aliases":["git-wrapper"],"rules":[]},
+    {"id":"tool.git-mirroring","label":"Git mirroring tool","group":"service","kind":"type","aliases":["git-mirroring"],"rules":[]},
+    {"id":"tool.automation","label":"Automation tool","group":"cli","kind":"type","aliases":["automation-tool"],"rules":[]},
+    {"id":"tool.agent","label":"Agent tool","group":"cli","kind":"type","aliases":["agent-tool"],"rules":[]},
+    {"id":"tool.build-script","label":"Build script","group":"cli","kind":"type","aliases":["build-script"],"rules":[]},
+    {"id":"trait.containerized","label":"Containerized deployment","group":"deployment","kind":"trait","rules":[
+      {"id":"container-build-file","confidence":"high","priority":50,"all":[{"paths":["Dockerfile","Containerfile"]}]}
+    ]},
+    {"id":"trait.compose","label":"Compose services","group":"deployment","kind":"trait","rules":[
+      {"id":"compose-file","confidence":"high","priority":50,"all":[{"paths":["compose.yaml","compose.yml","docker-compose.yaml","docker-compose.yml"]}]}
+    ]},
+    {"id":"trait.workspace","label":"Multi-package workspace","group":"layout","kind":"trait","rules":[
+      {"id":"workspace-config","confidence":"high","priority":50,"all":[{"paths":["pnpm-workspace.yaml","go.work","lerna.json","nx.json"]}]},
+      {"id":"workspace-manifest","confidence":"high","priority":50,"all":[{"signals":["npm:workspaces","cargo:workspace"]}]}
+    ]},
+    {"id":"trait.github-actions","label":"GitHub Actions workflows","group":"automation","kind":"trait","rules":[
+      {"id":"github-workflows","confidence":"high","priority":50,"all":[{"paths":[".github/workflows/*.yml",".github/workflows/*.yaml"]}]}
+    ]},
+    {"id":"trait.gitlab-ci","label":"GitLab CI","group":"automation","kind":"trait","rules":[
+      {"id":"gitlab-ci-config","confidence":"high","priority":50,"all":[{"paths":[".gitlab-ci.yml"]}]}
+    ]},
+    {"id":"trait.devcontainer","label":"Development container","group":"tooling","kind":"trait","rules":[
+      {"id":"devcontainer-config","confidence":"high","priority":50,"all":[{"paths":[".devcontainer.json",".devcontainer/devcontainer.json"]}]}
+    ]},
+    {"id":"trait.browser-tests","label":"Browser test suite","group":"tooling","kind":"trait","rules":[
+      {"id":"browser-test-config","confidence":"high","priority":50,"all":[{"paths":["playwright.config.*","cypress.config.*"]}]}
+    ]},
+    {"id":"trait.dotnet-tests","label":".NET test project","group":"tooling","kind":"trait","rules":[
+      {"id":"dotnet-test-manifest","confidence":"high","priority":50,"all":[{"signals":["dotnet:test-project"]}]}
+    ]},
+    {"id":"trait.data-versioning","label":"Data versioning (DVC)","group":"tooling","kind":"trait","rules":[
+      {"id":"dvc-pipeline","confidence":"high","priority":50,"all":[{"paths":["dvc.yaml","dvc.lock"]}]}
+    ]}
+  ]
+}

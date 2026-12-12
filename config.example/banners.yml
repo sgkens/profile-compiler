@@ -1,0 +1,10 @@
+# Set baseUrl to the HTTPS directory where you publish generated banner.svg.
+baseUrl: ""
+banners: []
+
+# To add an image, replace the empty banners list with entries like this:
+# banners:
+#   - url: https://example.com/profile/stats.svg
+#     alt: Repository stats
+#     placement: before:profile
+#     targets: [github, gitlab]

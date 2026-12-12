@@ -12,7 +12,7 @@ Work through the task items in `devtracker-pending.md`.
 The devtracker is read by agents and by tools, so follow the format exactly.
 
 | Item | Format                                               | Example                                                         |
-| ---- | ----------------------------------------------------- | ---------------------------------------------------------------- |
+| ---- | ---------------------------------------------------- | --------------------------------------------------------------- |
 | Epic | ``### EPIC: `{CATEGORY}-E{NNN}` NEEDS[...] - Title`` | ``### EPIC: `DB-E002` NEEDS[WEB-E001] - Build database schema`` |
 | Task | ``- [ ] `TSKE{NNN}.{n}` NEEDS[...] - Title``         | ``- [ ] `TSKE002.2` NEEDS[TSKE002.1] - Build the schema``       |
 
@@ -55,7 +55,7 @@ Captured from the design audit of `dist/github/README.md` and `dist/gitlab/READM
 - [x] `TSKE001.3` - Add missing CI pipeline status icons/keys
     > **Note!** Added `pipeline-running.svg`, `pipeline-pending.svg`, `pipeline-canceled.svg`, `pipeline-skipped.svg`, `pipeline-manual.svg`, `pipeline-timed-out.svg`, `pipeline-unknown.svg`. `icons.json` aliases the full set of raw GitLab/GitHub status strings (`created`, `scheduled`, `preparing`, `waiting_for_resource` → pending icon; `cancelled` → canceled icon; `neutral` → skipped icon; `action_required` → manual icon; `stale` → unknown icon; `timed_out` matches GitHub's literal underscore spelling) onto these seven files, so `Render-Project`'s existing dynamic `"pipeline-$($Project.PipelineStatus)"` lookup (`Build-Profile.ps1`) needed no code change — adding the keys was sufficient.
 - [x] `TSKE001.4` NEEDS[TSKE001.2] - Audit icon colors for light/dark contrast on both `#ffffff` and `#0d1117`
-    > **Note!** Replaced every icon's `prefers-color-scheme` light/dark pair with one fixed color computed to land in the relative-luminance band (~0.13–0.30) that clears ~3:1 contrast against both backgrounds simultaneously, and dropped the `<style>` blocks entirely. Rationale: GitHub/GitLab serve these via `<img src>`, which is commonly proxied and may strip embedded `<style>`/media-query behavior anyway, and even where honored it follows the *viewer's OS* theme, not the forge's own theme toggle — a single well-chosen color is more predictable in production than a clever-but-fragile trick. Applied to all 18 existing icons plus every icon added in this epic.
+    > **Note!** Replaced every icon's `prefers-color-scheme` light/dark pair with one fixed color computed to land in the relative-luminance band (~0.13–0.30) that clears ~3:1 contrast against both backgrounds simultaneously, and dropped the `<style>` blocks entirely. Rationale: GitHub/GitLab serve these via `<img src>`, which is commonly proxied and may strip embedded `<style>`/media-query behavior anyway, and even where honored it follows the _viewer's OS_ theme, not the forge's own theme toggle — a single well-chosen color is more predictable in production than a clever-but-fragile trick. Applied to all 18 existing icons plus every icon added in this epic.
 - [x] `TSKE001.5` - Resolve unused resources: `dotnet.svg`, `mirror.svg`, `project.svg`, `user.svg`
     > **Note!** `dotnet.svg` wired in as a new `dotnet` icon key (the tagline advertises .NET; now available for any project tagged with it). `mirror.svg` wired in and used by `UI-E003/TSKE003.6` to mark non-primary source links. `project.svg` and `user.svg` had no concrete rendering role identified — deleted rather than left as dead assets.
 - [x] `TSKE001.6` - Add a `status-in-dev` icon/key (or alias it)
@@ -102,3 +102,41 @@ Captured from the design audit of `dist/github/README.md` and `dist/gitlab/READM
     > **Note!** `Build-Profile.ps1`: `$result.Title = if ($provider -eq 'gitlab') { $repo.name } else { $repo.name }` collapsed to `$result.Title = $repo.name`.
 - [x] `TSKE005.2` - Correct `README.md`'s claim about ASCII header escaping
     > **Note!** The original claim ("injected directly into HTML `<pre>` tags without escaping") was already inaccurate before this epic (the code HTML-encodes it) and is now additionally obsolete after `RENDER-E004` changed the actual mechanism. Updated the file-structure table row, the "Icon Asset Engineering" section (still described the retired `prefers-color-scheme` approach), the "Header Formatting" section, the architecture diagram, and the CI section/example (which also didn't match the real `.gitlab-ci.yml`) to match current behavior.
+
+### EPIC: `RENDER-E006` - Configurable image banners
+
+- [x] `TSKE006.1` - Add a `banners` array to `profile.json` with `before:`/`after:` placement slots
+
+    > **Note!** `Get-ProfileBanners` validates and pre-renders each entry; `Add-BannerSlot` emits them at `header`, `featured`, `projects`, `group:<namespace>`, `activity` and `footer`, filtered by `targets`. Chosen over a Markdown comment placeholder because the README is fully generated with no source template to hold the tag.
+    > **After Thought:** A `cacheBust` option (appending `?v=<date>`) was considered for camo-cached S3 SVGs and rejected: it makes output change daily, which breaks `-Check` idempotency and forces a commit on every scheduled run. Origin `Cache-Control: no-cache` is the documented fix instead.
+
+- [x] `TSKE006.2` NEEDS[TSKE006.1] - Add `tiles` rows for multiple click targets per banner
+    > **Note!** Links inside a hosted SVG are inert in `<img>` mode on both forges, and inline `<svg>`, `<object>` and image maps are stripped by both sanitizers (audited against GitLab's `banzai` sanitization filters and html-pipeline's allowlist). `tiles` renders several linked `<img>` elements joined with no whitespace inside one `<p>`. Shared validation lives in `ConvertTo-BannerImage`.
+    > **After Thought:** Tiles wrap independently on narrow screens, so pixel-exact multi-link layouts are not achievable. Untested on the live forges: whether GitLab keeps `align` on `<p>`.
+
+### EPIC: `CI-E007` - Profile repository pipeline template
+
+- [x] `TSKE007.1` - Add `templates/gitlab/profile-repo.gitlab-ci.yml`
+    > **Note!** Clones the compiler at `PROFILE_COMPILER_REF`, builds from the profile repository's `config/`, and commits `README.md` back with `[skip ci]` plus `-o ci.skip`. Not yet run on a live GitLab profile repository.
+    > **After Thought:** The ASCII `banner.svg` is regenerated inside the throwaway compiler clone and is not uploaded anywhere; an S3 sync step (or a GitHub Actions equivalent of this template) would be follow-up work.
+
+### backlog
+
+- Lets have Feature Project title pull from json config so users can costomize if they done want 'Featured'
+-
+
+### EPIC: `CONFIG-E008` - YAML configuration
+
+- [x] `TSKE008.1` - Accept YAML (`.yml`/`.yaml`) configuration via powershell-yaml
+    > **Note!** `Read-ConfigFile` picks the parser by extension. YAML goes through `ConvertFrom-Yaml -Ordered` and then a JSON round trip, because powershell-yaml returns hashtables while `Get-Property` reads `PSObject.Properties`. `Resolve-ConfigFile` probes `.yml`, `.yaml`, `.json` for `profile`, `repositories` and `icons` when no explicit path is set. powershell-yaml is imported lazily, so JSON-only setups still need no module.
+- [x] `TSKE008.2` NEEDS[TSKE008.1] - Convert `config/*.json` to YAML and install powershell-yaml in CI
+    > **Note!** Verified by compiling the old JSON set and the new YAML set back to back: both `dist/*/README.md` outputs were byte-identical. `.gitlab-ci.yml` and the profile-repo template pin `powershell-yaml` 0.4.12.
+    > **After Thought:** The JSON round trip turns unquoted YAML timestamps into ISO strings and costs one extra serialization per file. That is negligible at this config size, but a direct hashtable-aware `Get-Property` would remove it if configs grow large.
+
+### EPIC: `UI-E009` - Project line layout and group ordering
+
+- [x] `TSKE009.1` - Move status and language icons from before the title to the start of the meta line
+    > **Note!** The first line now carries only the title and description, joined with ` — ` (reverses the separate description line from `TSKE003.5`). Status and language icons drop from 16px to 14px to match the other meta-line icons, which supersedes the two-tier sizing in `TSKE003.3`.
+    > **After Thought:** When a project has no release or tag, the status icon and the literal status word (`development`) now sit side by side. Dropping the word would remove the duplication, but that word is the only status text for readers whose images fail to load.
+- [x] `TSKE009.2` - Configurable group order with a merged personal group first
+    > **Note!** `Get-ProjectGroups` reads `groups.personal`, `groups.personalTitle`, `groups.order` and `groups.titles` from the profile config. Personal namespaces merge into one `personal` group placed first unless `order` names it. Unlisted groups follow alphabetically. Banner slots address groups by key (`group:personal`, `group:<namespace>`).

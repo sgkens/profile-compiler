@@ -1,0 +1,39 @@
+name: Deploy to Chocolatey
+run-name: Deploy ${{ inputs.release_tag }} to Chocolatey
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published GitHub release tag (for example, v0.2.0-release)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - name: Download Chocolatey package from the selected release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v?\d+\.\d+\.\d+[^/\s]*-release$') {
+            throw 'Enter the full release tag, for example v0.2.0-release.'
+          }
+          gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern '*-choco.nupkg' --dir package
+          exit $LASTEXITCODE
+
+      - name: Publish release package
+        shell: pwsh
+        env:
+          CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+        run: |
+          $packages = @(Get-ChildItem ./package/*-choco.nupkg -File)
+          if ($packages.Count -ne 1) { throw 'Expected one Chocolatey release package.' }
+          choco push $packages[0].FullName --source https://push.chocolatey.org/ --api-key $env:CHOCO_API_KEY
+          exit $LASTEXITCODE
