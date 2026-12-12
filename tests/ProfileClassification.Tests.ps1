@@ -3,7 +3,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $requests = [Collections.Generic.List[string]]::new()
-function Invoke-RestMethod {
+function global:Invoke-RestMethod {
     param([string]$Uri, [hashtable]$Headers, [int]$TimeoutSec, $ErrorAction)
     $requests.Add($Uri)
     $api = 'https://gitlab.com/api/v4/projects/demo%2Fapp'

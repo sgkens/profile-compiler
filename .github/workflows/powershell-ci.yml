@@ -60,16 +60,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ensure automator-devops is available
-        shell: pwsh
-        run: |
-          if (-not (Test-Path ./automator-devops)) {
-            git clone https://github.com/sgkens/automator-devops.git ./automator-devops
-          }
-
       - name: Run Pester coverage
         shell: pwsh
-        run: Invoke-Pester -Script ./automator-devops/scripts/test/test-pester-before-build.ps1 -CI
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = './ci/RepositoryCoverage.Tests.ps1'
+          $config.Run.Exit = $true
+          $config.CodeCoverage.Enabled = $true
+          $config.CodeCoverage.Path = './Invoke-ProfileCompiler.ps1', './profile-compiler.psm1', './classification/*.psm1', './classification/Public/*.ps1'
+          $config.CodeCoverage.OutputFormat = 'JaCoCo'
+          $config.CodeCoverage.OutputPath = './coverage.xml'
+          Invoke-Pester -Configuration $config
 
       - name: Upload coverage artifact
         if: always()
@@ -77,7 +78,7 @@ jobs:
         with:
           name: coverage
           path: ./coverage.xml
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
   codecov_release_coverage:

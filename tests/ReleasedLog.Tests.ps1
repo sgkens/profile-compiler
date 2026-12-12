@@ -2,7 +2,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Invoke-RestMethod {
+function global:Invoke-RestMethod {
     param([string]$Uri, [hashtable]$Headers, [int]$TimeoutSec, $ErrorAction)
     if ($Uri -match '^https://gitlab\.com/api/v4/projects/demo%2F(repo\d+)$') {
         $name = $Matches[1]

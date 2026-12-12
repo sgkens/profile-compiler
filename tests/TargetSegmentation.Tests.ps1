@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 
 $requests = [Collections.Generic.List[string]]::new()
 $capturedHeaders = [Collections.Generic.List[hashtable]]::new()
-function Invoke-RestMethod {
+function global:Invoke-RestMethod {
     param([string]$Uri, [hashtable]$Headers, [int]$TimeoutSec, $ErrorAction)
     $requests.Add($Uri)
     $capturedHeaders.Add($Headers)

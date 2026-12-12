@@ -2,7 +2,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Invoke-RestMethod {
+function global:Invoke-RestMethod {
     param([string]$Uri, [hashtable]$Headers, [int]$TimeoutSec, $ErrorAction)
     switch -Wildcard ($Uri) {
         'https://api.github.com/repos/demo/app' {
