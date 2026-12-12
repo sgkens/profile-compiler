@@ -98,18 +98,13 @@ jobs:
           name: coverage
           path: .
 
-      - name: Ensure automator-devops is available
-        shell: pwsh
-        run: |
-          if (-not (Test-Path ./automator-devops)) {
-            git clone https://github.com/sgkens/automator-devops.git ./automator-devops
-          }
-
       - name: Publish Codecov report
         shell: pwsh
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: ./automator-devops/scripts/release/release-codecov-report.ps1
+        run: |
+          codecov upload-process --git-service github --fail-on-error --disable-search --file ./coverage.xml --slug $env:GITHUB_REPOSITORY --sha $env:GITHUB_SHA
+          exit $LASTEXITCODE
 
   psmpacker_build:
     name: Build Module (psmpacker)
@@ -328,14 +323,16 @@ jobs:
 
       - name: Build PSGallery zip
         shell: pwsh
-        run: ./automator-devops/scripts/build/build-package-psgallery.ps1
+        run: |
+          [void][System.IO.Directory]::CreateDirectory((Join-Path $PWD 'dist/psgal'))
+          ./automator-devops/scripts/build/build-package-psgallery.ps1
 
       - name: Upload PSGallery zip artifact
         uses: actions/upload-artifact@v4
         with:
           name: dist-psgal
-          path: ./dist/psgal
-          if-no-files-found: ignore
+          path: ./dist/psgal/*-psgal.zip
+          if-no-files-found: error
           retention-days: 7
 
   release_github:
@@ -386,7 +383,12 @@ jobs:
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./automator-devops/scripts/release/release-from-tag-github.ps1
+        run: |
+          # NuGet and Chocolatey can produce identical filenames on the release.
+          $packages = @(Get-ChildItem ./dist/choco/*.nupkg -File)
+          if ($packages.Count -ne 1) { throw 'Expected one Chocolatey package for the release.' }
+          Rename-Item -LiteralPath $packages[0].FullName -NewName "$($packages[0].BaseName)-choco.nupkg"
+          ./automator-devops/scripts/release/release-from-tag-github.ps1
 
   upload_psgallery:
     name: Deploy to PowerShell Gallery
@@ -423,46 +425,6 @@ jobs:
         env:
           PSGAL_API_KEY: ${{ secrets.PSGAL_API_KEY }}
         run: ./automator-devops/scripts/deploy/deploy-psgallary.ps1
-
-  upload_chocolatey:
-    name: Deploy to Chocolatey
-    needs: [psmpacker_build, mono_chocolatey_package, release_github, upload_psgallery]
-    if: startsWith(github.ref, 'refs/tags/') && endsWith(github.ref, '-release')
-    continue-on-error: true
-    runs-on: ubuntu-latest
-    container:
-      image: docker.io/chocolatey/choco:v2.5.1
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download dist module
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-module
-          path: .
-
-      - name: Download Chocolatey artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-choco
-          path: ./dist/choco
-
-      - name: Ensure git and automator-devops
-        shell: bash
-        run: |
-          apt-get update && apt-get install -y --no-install-recommends git
-          if [ ! -d ./automator-devops ]; then
-            git clone https://github.com/sgkens/automator-devops.git ./automator-devops
-          fi
-
-      - name: Publish to Chocolatey
-        shell: bash
-        env:
-          CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
-        run: |
-          chmod +x ./automator-devops/scripts/deploy/deploy-choco.sh
-          ./automator-devops/scripts/deploy/deploy-choco.sh
 
   generate_runtime_badge:
     name: Generate Runtime Badge
