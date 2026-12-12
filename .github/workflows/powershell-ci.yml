@@ -200,14 +200,16 @@ jobs:
 
       - name: Build NuGet package
         shell: pwsh
-        run: ./automator-devops/scripts/build/build-package-generic-nuget.ps1
+        run: |
+          [void][System.IO.Directory]::CreateDirectory((Join-Path $PWD 'dist/nuget'))
+          ./automator-devops/scripts/build/build-package-generic-nuget.ps1
 
       - name: Upload NuGet artifact
         uses: actions/upload-artifact@v4
         with:
           name: dist-nuget
-          path: ./dist/nuget
-          if-no-files-found: ignore
+          path: ./dist/nuget/*.nupkg
+          if-no-files-found: error
           retention-days: 7
 
   nupsforge_chocolatey_nupsec_file:
